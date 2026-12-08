@@ -1,0 +1,32 @@
+# Пример конфигурации GMScraper
+# Скопируйте в config.yaml и укажите нужный город и категории
+
+city: "Warsaw"
+language: "en"  # "ru" или "en"
+
+queries:
+  - "coffee shop"
+  - "restaurant"
+  - "bakery"
+  - "bar"
+  - "pizzeria"
+
+scraper:
+  max_results_per_query: 40
+  headless: true
+  fetch_details: false      # true — открывает каждую карточку (сайт, телефон, координаты), но медленнее
+  scroll_pause_ms: 1500
+  request_delay_min_s: 0.8
+  request_delay_max_s: 2.0
+  page_timeout_ms: 30000
+  max_stale_scrolls: 5
+
+analytics:
+  bayesian_min_reviews: 30  # порог m для взвешенного байесовского рейтинга
+  top_n: 10
+  hidden_gem_min_rating: 4.7
+  hidden_gem_min_reviews: 20
+
+paths:
+  data_dir: "data"
+  reports_dir: "reports"
